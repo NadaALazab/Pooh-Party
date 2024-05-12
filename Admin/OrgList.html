@@ -5,7 +5,7 @@
     <meta charset="utf-8">
 
 
-    <title>Admin - Donors</title>
+    <title>Admin - Organizations</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="shortcut icon" type="x-icon" href="../images/logo2.png">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -222,7 +222,7 @@
         integrity="sha256-NAxhqDvtY0l4xn+YVa6WjAcmd94NNfttjNsDmNatFVc=" crossorigin="anonymous" />
         <link href="vendor/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css">
          <!-- Sidebar -->
-         <ul class="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion" style="background-color: #092035;" id="accordionSidebar">
+         <ul class="navbar-nav bg-gradient-primary bar sidebar sidebar-dark accordion" style="background-color: #092035;" id="accordionSidebar">
 
             <!-- Sidebar - Brand -->
             <a class="sidebar-brand d-flex align-items-center justify-content-center " href="index.html">
@@ -231,15 +231,31 @@
                 </div>
                 
             </a>
+              <!-- Divider -->
+              <hr class="sidebar-divider my-0 mt-5">
+            <li class="nav-item">
+                <div class="form-inline w-75" style="margin-left: 14px;">
+                    <div class="input-group" data-widget="sidebar-search">
+                      <input class="form-control form-control-sidebar" id="find" onkeyup="search()" type="search" placeholder="Search" aria-label="Search">
+                      <div class="input-group-append">
+                        <button class="btn btn-warning" >
+                          <i class="fas fa-search fa-fw"></i>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+
+
+            </li>
 
             <!-- Divider -->
-            <hr class="sidebar-divider my-0 mt-5">
+            <hr class="sidebar-divider my-0 mt-4">
 
             <!-- Nav Item - Dashboard -->
             <li class="nav-item active">
                 <a class="nav-link" href="index.html">
                     <i class="fas fa-fw fa-tachometer-alt"></i>
-                    <span>Dashboard</span></a>
+                    <span class="yellow">Dashboard</span></a>
             </li>
 
             <!-- Divider -->
@@ -247,7 +263,7 @@
 
             <!-- Heading -->
             <div class="sidebar-heading">
-                Interface
+                View
             </div>
 
             <!-- Nav Item - Pages Collapse Menu -->
@@ -255,7 +271,7 @@
                 <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseTwo"
                     aria-expanded="true" aria-controls="collapseTwo">
                     <i class="fas fa-solid fa-users"></i>
-                    <span>Accounts</span>
+                    <span class="yellow">Accounts</span>
                 </a>
                 <div id="collapseTwo" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar">
                     <div class="bg-white py-2 collapse-inner rounded">
@@ -271,14 +287,14 @@
                 <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseUtilities"
                     aria-expanded="true" aria-controls="collapseUtilities">
                     <i class="fas fa-solid fa-plus"></i>
-                    <span>Requests</span>
+                    <span class="yellow">Requests</span>
                 </a>
                 <div id="collapseUtilities" class="collapse" aria-labelledby="headingUtilities"
                     data-parent="#accordionSidebar">
                     <div class="bg-white py-2 collapse-inner rounded">
                         <h6 class="collapse-header">Custom Utilities:</h6>
                         <a class="collapse-item" href="WaitingListDonor.html">Donors</a>
-                        <a class="collapse-item" href="utilities-border.html">Organizations</a>
+                        <a class="collapse-item" href="ReqOrganizations.html">Organizations</a>
                     </div>
                 </div>
             </li>
@@ -296,37 +312,37 @@
                 <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapsePages"
                     aria-expanded="true" aria-controls="collapsePages">
                     <i class='bx bxs-location-plus' ></i>
-                    <span>Governorate</span>
+                    <span class="yellow">Governorate</span>
                 </a>
                 <div id="collapsePages" class="collapse" aria-labelledby="headingPages" data-parent="#accordionSidebar">
                     <div class="bg-white py-2 collapse-inner rounded Area ">
                        
                         <div class="form-check collapse-item">
-                            <input class="form-check-input" data-filter="cairo" onchange="showOrhide('cairo')" type="checkbox" value="" id="cairo">
+                            <input class="form-check-input area" data-filter="cairo" onchange="showOrhide('cairo')" type="checkbox" value="" id="cairo">
                             <label class="form-check-label" for="cairo">
                               Cairo
                             </label>
                           </div>
                           <div class="form-check collapse-item">
-                            <input class="form-check-input" data-filter="alex" onchange="showOrhide('alex')" type="checkbox" value="" id="alex" >
+                            <input class="form-check-input area" data-filter="alex" onchange="showOrhide('alex')" type="checkbox" value="" id="alex" >
                             <label class="form-check-label" for="alex">
                               Alexandria
                             </label>
                           </div>    
                           <div class="form-check collapse-item">
-                            <input class="form-check-input" data-filter="aswan" onchange="showOrhide('aswan')" type="checkbox" value="" id="aswan" >
+                            <input class="form-check-input area" data-filter="aswan" onchange="showOrhide('aswan')" type="checkbox" value="" id="aswan" >
                             <label class="form-check-label" for="aswan">
                               Aswan
                             </label>
                           </div>    
                           <div class="form-check collapse-item">
-                            <input class="form-check-input" data-filter="giza" onchange="showOrhide('giza')" type="checkbox" value="" id="giza" >
+                            <input class="form-check-input area" data-filter="giza" onchange="showOrhide('giza')" type="checkbox" value="" id="giza" >
                             <label class="form-check-label" for="giza">
                               Giza
                             </label>
                           </div>
                           <div class="form-check collapse-item">
-                            <input class="form-check-input" data-filter=".hurghada" onchange="showOrhide('hurghada')" type="checkbox" value="" id="hurghada" >
+                            <input class="form-check-input area" data-filter=".hurghada" onchange="showOrhide('hurghada')" type="checkbox" value="" id="hurghada" >
                             <label class="form-check-label" for="hurghada">
                               Hurghada
                             </label>
@@ -334,42 +350,74 @@
                     </div>
                 </div>
             </li>
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapsePages2"
+                    aria-expanded="true" aria-controls="collapsePages2">
+                    <i class='bx bxs-location-plus' ></i>
+                    <span class="yellow">Area</span>
+                </a>
+                <div id="collapsePages2" class="collapse" aria-labelledby="headingPages" data-parent="#accordionSidebar">
+                    <div class="bg-white py-2 collapse-inner rounded Type   ">
+                       
+                        <div class="form-check collapse-item">
+                            <input class="form-check-input ar" onchange="showOrhide('nasrCity')" type="checkbox" value="" id="nasrCity">
+                            <label class="form-check-label" for="nasrCity">
+                              Nasr City
+                            </label>
+                          </div>
+                          <div class="form-check collapse-item ">
+                            <input class="form-check-input ar" onchange="showOrhide('newCairo')" type="checkbox" value="" id="newCairo" >
+                            <label class="form-check-label" for="newCairo">
+                              New Cario
+                            </label>
+                          </div>    
+                          <div class="form-check collapse-item">
+                            <input class="form-check-input ar" onchange="showOrhide('safaga')" type="checkbox" value="" id="safaga" >
+                            <label class="form-check-label" for="safaga">
+                              Safaga
+                            </label>
+                          </div>    
+                         
+                         
+                    </div>
+                </div>
+            </li>
 
             <li class="nav-item">
                 <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapsePages1"
                     aria-expanded="true" aria-controls="collapsePages1">
-                    <i class='bx bxs-location-plus' ></i>
-                    <span>Type</span>
+                    <i class='bx bxs-data'></i>
+                    <span class="yellow">Type</span>
                 </a>
                 <div id="collapsePages1" class="collapse" aria-labelledby="headingPages" data-parent="#accordionSidebar">
                     <div class="bg-white py-2 collapse-inner rounded Type   ">
                        
                         <div class="form-check collapse-item">
-                            <input class="form-check-input" onchange="showOrhide('food')" type="checkbox" value="" id="food">
+                            <input class="form-check-input type" onchange="showOrhide('food')" type="checkbox" value="" id="food">
                             <label class="form-check-label" for="food">
                               Food
                             </label>
                           </div>
-                          <div class="form-check collapse-item">
-                            <input class="form-check-input" onchange="showOrhide('health')" type="checkbox" value="" id="health" >
+                          <div class="form-check collapse-item ">
+                            <input class="form-check-input type" onchange="showOrhide('health')" type="checkbox" value="" id="health" >
                             <label class="form-check-label" for="health">
                               Health
                             </label>
                           </div>    
                           <div class="form-check collapse-item">
-                            <input class="form-check-input" onchange="showOrhide('school')" type="checkbox" value="" id="school" >
+                            <input class="form-check-input type" onchange="showOrhide('school')" type="checkbox" value="" id="school" >
                             <label class="form-check-label" for="school">
                               School Supplies
                             </label>
                           </div>    
                           <div class="form-check collapse-item">
-                            <input class="form-check-input" onchange="showOrhide('cloth')" type="checkbox" value="" id="cloth" >
+                            <input class="form-check-input type" onchange="showOrhide('cloth')" type="checkbox" value="" id="cloth" >
                             <label class="form-check-label" for="cloth">
                               Clothes
                             </label>
                           </div>
                           <div class="form-check collapse-item">
-                            <input class="form-check-input" onchange="showOrhide('toys')" type="checkbox" value="" id="toys" >
+                            <input class="form-check-input type"  onchange="showOrhide('toys')" type="checkbox" value="" id="toys" >
                             <label class="form-check-label" for="toys">
                               Toys
                             </label>    
@@ -377,28 +425,31 @@
                     </div>
                 </div>
             </li>
+            
 
             <!-- Nav Item - Tables -->
             <li class="nav-item">
                 <button class="nav-link btn"  id="option-all" onclick="eraseAll()">
                     <i class="fas fa-fw fa-table"></i>
-                    <span>Reset Filters</span></button>
+                    <span class="yellow">Reset Filters</span></button>
             </li>
 
             <!-- Divider -->
             <hr class="sidebar-divider d-none d-md-block">
+
+            
+  
+
+
+
+            
 
             <!-- Sidebar Toggler (Sidebar) -->
             <div class="text-center d-none d-md-inline">
                 <button class="rounded-circle border-0" id="sidebarToggle"></button>
             </div>
 
-            <!-- Sidebar Message -->
-            <div class="sidebar-card d-none d-lg-flex">
-                <img class="sidebar-card-illustration mb-2" src="img/undraw_rocket.svg" alt="...">
-                <p class="text-center mb-2"><strong>SB Admin Pro</strong> is packed with premium features, components, and more!</p>
-                <a class="btn btn-success btn-sm" href="https://startbootstrap.com/theme/sb-admin-pro">Upgrade to Pro!</a>
-            </div>
+           
 
         </ul>
         <!-- End of Sidebar -->
@@ -417,7 +468,7 @@
                 <div class="row">
                     <div class="col-lg-4 col-12">
 
-                        <div class="card mb-5 rounded-3 cairo health" id="Org1">
+                        <div class="card mb-5 rounded-3 cairo health nasrCity" id="Org1">
                             <div>
                                 <img src="img/helal.png" alt="Image" class="img-fluid rounded-top">
                             </div>
@@ -430,13 +481,14 @@
                             <div class="card-body">
 
                                 <h4 class="mb-1">Egyptian Red Crescent</h4>
-                                <p>UX Desginer</p>
+                                <p>Health-care</p>
                                 <div>
 
                                     <div class="d-flex justify-content-between
-                align-items-center" style="padding-top: 14px;">
-                                        <a href="#!" class="btn btn-primary btn-sm rounded-pill me-4">Show Profile</a>
-                                        <a  class="btn btn-danger btn-circle rounded-pill" onclick="remove('Org1')" >
+                align-items-center" style="padding-top: 14px;margin-left: 120px;">
+                <a type="button"  href="Profiles/orgProfile.html" class="btn btn-soft-primary rounded-pill btn w-50"><i
+                    class="bx bx-user me-1"  ></i> Profile</a>
+                                        <a  class="btn btn-danger btn-sm btn-circle rounded-pill" onclick="remove('Org1')" >
                                             <i class="fas fa-trash"></i>
                                         </a>
                                     </div>
@@ -457,16 +509,18 @@
               border-white-color-40">
                             </div>
 
-                            <div class="card-body">
+                            <div class="card-body" style="padding-top: -10px;">
 
                                 <h4 class="mb-1">Magdy Yacoub Foundation</h4>
+                                <p>Health-care</p>
 
                                 <div>
 
                                     <div class="d-flex justify-content-between
-                align-items-center" style="padding-top: 18px;">
-                                        <a href="#!" class="btn btn-primary btn-sm rounded-pill me-4">Show Profile</a>
-                                        <a  class="btn btn-danger btn-circle rounded-pill" onclick="remove('Org2')" >
+                align-items-center" style="padding-top: 0px;margin-left: 120px;">
+                <a type="button"  href="Profiles/orgProfile.html"    class="btn btn-soft-primary rounded-pill btn w-50"><i
+                    class="bx bx-user me-1" ></i> Profile</a>
+                                        <a  class="btn btn-danger btn-sm btn-circle rounded-pill" onclick="remove('Org2')" >
                                             <i class="fas fa-trash"></i>
                                         </a>
                                     </div>
@@ -477,7 +531,7 @@
 
                     <div class="col-lg-4 col-12">
 
-                        <div class="card mb-5 rounded-3 hurghada food" id="Org3">
+                        <div class="card mb-5 rounded-3 hurghada food safaga" id="Org3">
                             <div>
                                 <img src="img/foodBandk.jpg" alt="Image" class="img-fluid rounded-top">
                             </div>
@@ -490,13 +544,14 @@
                             <div class="card-body">
 
                                 <h4 class="mb-1"> York foodbank</h4>
-                                <p>Content Marketing Managers</p>
+                                <p>Food Supplier</p>
                                 <div>
-
+                            
                                     <div class="d-flex justify-content-between
-                align-items-center">
-                                        <a href="#!" class="btn btn-primary btn-sm rounded-pill me-4">Show Profile</a>
-                                        <a  class="btn btn-danger btn-circle rounded-pill" onclick="remove('Org3')" >
+                align-items-center" style="margin-left: 120px;">
+                <a type="button"  href="Profiles/orgProfile.html"   class="btn btn-soft-primary rounded-pill btn w-50"><i
+                    class="bx bx-user me-1" ></i> Profile</a>
+                                        <a  class="btn btn-danger btn-sm btn-circle rounded-pill" onclick="remove('Org3')" >
                                             <i class="fas fa-trash"></i>
                                         </a>
                                     </div>
@@ -507,7 +562,7 @@
 
                     <div class="col-lg-4 col-12">
 
-                        <div class="card mb-5 rounded-3 cairo toys food health" id="Org4">
+                        <div class="card mb-5 rounded-3 cairo toys food health newCairo" id="Org4">
                             <div>
                                 <img src="img/AYB2.jpg" alt="Image" class="img-fluid rounded-top">
                             </div>
@@ -520,13 +575,14 @@
                             <div class="card-body">
 
                                 <h4 class="mb-1">Alashanek Ya Balady</h4>
-                                <p>Senior UX Designer</p>
+                                <p>Non-Profit Organization</p>
                                 <div>
 
                                     <div class="d-flex justify-content-between
-                align-items-center">
-                                        <a href="#!" class="btn btn-primary btn-sm rounded-pill me-4">Show Profile</a>
-                                       <a  class="btn btn-danger btn-circle rounded-pill" onclick="remove('Org4')" >
+                align-items-center" style="margin-left: 120px;">
+                <a type="button"  href="Profiles/orgProfile.html"  class="btn btn-soft-primary rounded-pill btn w-50"><i
+                    class="bx bx-user me-1" ></i> Profile</a>
+                                       <a  class="btn btn-danger btn-sm btn-circle rounded-pill" onclick="remove('Org4')" >
                                         <i class="fas fa-trash"></i>
                                     </a>
                                     </div>
@@ -550,13 +606,14 @@
                             <div class="card-body">
 
                                 <h4 class="mb-1">Egyptian Food Bank</h4>
-                                <p>Front-End Enginee</p>
+                                <p><p>Food Supplier</p></p>
                                 <div>
 
                                     <div class="d-flex justify-content-between
-                align-items-center">
-                                        <a href="#!" class="btn btn-outline-primary">Show Profile</a>
-                                        <a  class="btn btn-danger btn-circle rounded-pill" onclick="remove('Org5')" >
+                align-items-center"  style="margin-left: 120px;">
+                <a type="button"  href="Profiles/orgProfile.html"  class="btn btn-soft-primary rounded-pill btn w-50"><i
+                    class="bx bx-user me-1" ></i> Profile</a>
+                                        <a  class="btn btn-danger btn-sm btn-circle rounded-pill" onclick="remove('Org5')" >
                                             <i class="fas fa-trash"></i>
                                         </a>
                                     </div>
@@ -580,13 +637,14 @@
                             <div class="card-body">
 
                                 <h4 class="mb-1">Misr EL-Kheir Foundation</h4>
-                                <p>UX Desginer</p>
+                                <p>Non-Profit Organization</p>
                                 <div>
 
                                     <div class="d-flex justify-content-between
-                align-items-center">
-                                        <a href="#!" class="btn btn-outline-primary">Show Profile</a>
-                                        <a  class="btn btn-danger btn-circle rounded-pill" onclick="remove('Org6')" >
+                align-items-center" style="margin-left: 120px;">
+                <a type="button"  href="Profiles/orgProfile.html"  class="btn btn-soft-primary rounded-pill btn w-50"><i
+                    class="bx bx-user me-1" ></i> Profile</a>
+                                        <a  class="btn btn-danger btn-sm btn-circle rounded-pill" onclick="remove('Org6')" >
                                             <i class="fas fa-trash"></i>
                                         </a>
                                     </div>
@@ -604,12 +662,14 @@
                     <div class="col-sm-6">
                         <div class="float-sm-end">
                             <ul class="pagination mb-sm-0">
-                                <li class="page-item disabled">
+                                <li class="page-item  disabled">
                                     <a href="#" class="page-link"><i class="mdi mdi-chevron-left"></i></a>
                                 </li>
-                                <li class="page-item active"><a href="#" class="page-link">1</a></li>
+                                <li class="page-item active"><a href="#" class="page-link" style="background-color: #092035;color: #F4BE37  ;">1</a></li>
 
-                                <a href="#" class="page-link"><i class="mdi mdi-chevron-right"></i></a>
+                                <li class="page-item disabled">
+                                    <a href="#" class="page-link"><i class="mdi mdi-chevron-right"></i></a>
+                                </li>
                                 </li>
                             </ul>
                         </div>
@@ -655,7 +715,263 @@
      <script src="js/demo/chart-pie-demo.js"></script>
      <script src="../Admin/js/DonorLists.js"></script>	
      <script src="https://unpkg.com/isotope-layout@3/dist/isotope.pkgd.js"></script>
+    <!-- javascript -->
+<script type="text/javascript">
+    function search() {
+    let filter = document.getElementById('find').value.toUpperCase();
+
+    let item = document.querySelectorAll('.card');
+    let l = document.getElementsByTagName('h4');
+    for(var i = 0;i<=l.length;i++){
+    let a=item[i].getElementsByTagName('h4')[0];
+   
+    let value=a.innerHTML || a.innerText || a.textContent;
+    if(value.toUpperCase().indexOf(filter) > -1) {
+    item[i].style.display="";
+    }
+    else
+    {
+    item[i].style.display="none";
+    }
+    }
+    }
+
     
+
+
+    </script>
+
+    <script>
+
+
+const tt = document.querySelector(".number");
+
+
+function eraseAll(){
+    checkboxes.forEach(function(checkbox){
+        checkbox.checked = false;
+    });
+    showAll();
+
+}
+var checkboxes = document.querySelectorAll("input[type = 'checkbox']");
+
+
+function counter(x){
+     let counter = 0;
+    // var s = document.querySelectorAll('.card:hidden');
+     
+
+     
+      tt.innerText = "(" +x+")";
+
+
+}
+   function   getNotHidden(){
+   var x = 0 ;
+    var organizations = document.querySelectorAll(".card");
+    organizations.forEach(function(org){
+        if(!org.hidden)
+    {
+        x++;
+    }
+    })
+    return x;
+          
+}
+function isAllNotChecked(){
+    let count = 0;
+    checkboxes.forEach(function(checkbox){
+         if(checkbox.checked){
+            count++;
+         }
+    });
+  return count;
+
+
+}
+function isTypeNotChecked(){
+    let count = 0;
+    var cc = document.querySelectorAll(".type:checked");
+    cc.forEach(function(checkbox){
+         if(checkbox.checked){
+            count++;
+         }
+    });
+  return count;
+
+
+}
+function isAreaNotChecked(){
+    let count = 0;
+    var cc = document.querySelectorAll(".area:checked");
+    cc.forEach(function(checkbox){
+         if(checkbox.checked){
+            count++;
+         }
+    });
+  return count;
+
+
+}
+function isArNotChecked(){
+    let count = 0;
+    var cc = document.querySelectorAll(".ar:checked");
+    cc.forEach(function(checkbox){
+         if(checkbox.checked){
+            count++;
+         }
+    });
+  return count;
+
+
+}
+function showAll(){
+
+    var organizations = document.querySelectorAll(".card");
+    organizations.forEach(function(organization){
+          organization.hidden = false;
+    });
+    tt.innerText = "(" +6+")";
+    
+}
+
+      
+function showOrhide(filter){
+    var x = 0;
+
+    var organizations = document.querySelectorAll(".card");
+
+    if(isAllNotChecked()==0){
+        showAll();
+        
+    }
+    else{
+        var cc = document.querySelectorAll(".area:checked");
+        organizations.forEach(function(organization){
+            organization.hidden = true;
+            
+        })
+
+        cc.forEach(function(checkbox){
+              
+             organizations.forEach(function(organization){
+                var id = checkbox.id;
+                if(organization.classList.contains(id)){
+                    organization.hidden = false;
+                    x++;
+                  }
+              
+
+             });
+
+
+
+        });
+
+
+       if(isAreaNotChecked()!=0){
+        var ccType = document.querySelectorAll(".type:checked");
+        ccType.forEach(function(checkbox){
+              
+            organizations.forEach(function(organization){
+               var id = checkbox.id;
+               if(!organization.hidden &  !organization.classList.contains(id)){
+                   organization.hidden = true;
+                   x--;
+                 }
+             
+
+            });
+
+
+
+       });
+
+
+        
+            
+        }
+        else{
+            var ccT = document.querySelectorAll(".type:checked");
+        organizations.forEach(function(organization){
+            organization.hidden = true;
+            
+        })
+
+        ccT.forEach(function(checkbox){
+              
+             organizations.forEach(function(organization){
+                var id = checkbox.id;
+                if(organization.classList.contains(id)){
+                    organization.hidden = false;
+                    x++;
+                  }
+              
+
+             });
+
+
+
+        });
+        }
+      
+        if(isArNotChecked()!=0){
+    if(isAreaNotChecked()!=0 | isTypeNotChecked()!=0){
+        var ccAR = document.querySelectorAll(".ar:checked");
+        ccAR.forEach(function(checkbox){
+              
+            organizations.forEach(function(organization){
+               var id = checkbox.id;
+               console.log(id);
+               if(!organization.hidden &  !organization.classList.contains(id)){
+                   organization.hidden = true;
+                   x--;
+                 }
+             
+
+            });
+
+
+
+       });
+
+
+        
+            
+        }
+        else{
+            var ccAR = document.querySelectorAll(".ar:checked");
+        organizations.forEach(function(organization){
+            organization.hidden = true;
+            
+        })
+
+        ccAR.forEach(function(checkbox){
+              
+             organizations.forEach(function(organization){
+                var id = checkbox.id;
+                if(organization.classList.contains(id)){
+                    organization.hidden = false;
+                    x++;
+                  }
+              
+
+             });
+
+
+
+        });
+    }
+        
+        }
+        counter(x);
+    }
+
+}
+
+
+    </script>
     
 
 </body>
